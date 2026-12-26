@@ -15,12 +15,12 @@ import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.*
 
 /**
- * Rachet Phase 1: per-profile broadcast announcements, a contacts-only
+ * Xipchat Phase 1: per-profile broadcast announcements, a contacts-only
  * feed, and SMS invites. See docs/RACHET_PLAN.md.
  *
  * Announcements are ordinary direct messages carrying the custom
  * message type [ANNOUNCE_TYPE]. Stock SimpleX clients render the
- * plain-text fallback; Rachet clients collect them into the feed.
+ * plain-text fallback; Xipchat clients collect them into the feed.
  * No relay, protocol, or Haskell core changes are involved.
  */
 const val ANNOUNCE_TYPE = "x.announce"
@@ -116,7 +116,7 @@ fun smsInvite() {
     if (r != null) {
       val link = r.first.simplexChatUri(short = true)
       withContext(Dispatchers.Main) {
-        sendSmsInvite("Message me privately on Rachet (SimpleX-compatible): $link")
+        sendSmsInvite("Message me privately on Xipchat (SimpleX-compatible): $link")
       }
     } else {
       alert?.invoke()
@@ -137,7 +137,7 @@ fun AnnounceView(close: () -> Unit) {
     Text(
       "Sent as a direct message from this profile to " +
         "${recipients.size - excluded.size} of ${recipients.size} contacts. " +
-        "Rachet users see it in their feed; stock SimpleX users see a normal message."
+        "Xipchat users see it in their feed; stock SimpleX users see a normal message."
     )
     OutlinedTextField(
       value = text,
@@ -209,6 +209,7 @@ fun FeedView(close: () -> Unit) {
     }
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
       OutlinedButton(onClick = { smsInvite() }) { Text("Invite via text") }
+      OutlinedButton(onClick = { connectSimplexDirectory() }) { Text("SimpleX Directory") }
       OutlinedButton(onClick = close) { Text("Close") }
     }
   }

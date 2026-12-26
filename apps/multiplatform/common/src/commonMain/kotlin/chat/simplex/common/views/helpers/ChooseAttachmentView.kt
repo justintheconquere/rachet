@@ -12,6 +12,7 @@ sealed class AttachmentOption {
   object GalleryImage: AttachmentOption()
   object GalleryVideo: AttachmentOption()
   object File: AttachmentOption()
+  object Gif: AttachmentOption()
 }
 
 @Composable

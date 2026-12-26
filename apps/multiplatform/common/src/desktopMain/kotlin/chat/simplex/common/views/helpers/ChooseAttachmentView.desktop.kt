@@ -19,6 +19,10 @@ actual fun ChooseAttachmentButtons(attachmentOption: MutableState<AttachmentOpti
     attachmentOption.value = AttachmentOption.GalleryVideo
     hide()
   }
+  ActionButton(Modifier.fillMaxWidth(0.5f), null, "GIF", icon = painterResource(MR.images.ic_image)) {
+    attachmentOption.value = AttachmentOption.Gif
+    hide()
+  }
   ActionButton(Modifier.fillMaxWidth(1f), null, stringResource(MR.strings.choose_file), icon = painterResource(MR.images.ic_note_add)) {
     attachmentOption.value = AttachmentOption.File
     hide()

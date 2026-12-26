@@ -41,6 +41,7 @@ actual fun AttachmentSelection(
   val galleryVideoLauncher = rememberLauncherForActivityResult(contract = PickMultipleVideosFromGallery()) { processPickedMedia(it.map { it.toURI() }, null) }
   val galleryVideoLauncherFallback = rememberGetMultipleContentsLauncher { processPickedMedia(it.map { it.toURI() }, null) }
   val filesLauncher = rememberGetContentLauncher { processPickedFile(it?.toURI(), null) }
+  val gifLauncher = rememberGetMultipleContentsLauncher { processPickedMedia(it.map { uri -> uri.toURI() }, null) }
   LaunchedEffect(attachmentOption.value) {
     when (attachmentOption.value) {
       AttachmentOption.CameraPhoto -> {
@@ -72,6 +73,10 @@ actual fun AttachmentSelection(
       }
       AttachmentOption.File -> {
         filesLauncher.launch("*/*")
+        attachmentOption.value = null
+      }
+      AttachmentOption.Gif -> {
+        gifLauncher.launch("image/gif")
         attachmentOption.value = null
       }
       else -> {}

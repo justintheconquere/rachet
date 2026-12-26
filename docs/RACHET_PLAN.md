@@ -1,6 +1,6 @@
-# Chat app plan — SimpleX fork (`justintheconquere/rachet`)
+# Xipchat plan — SimpleX fork (`justintheconquere/rachet`)
 
-Status: plan only, 2026-12-25. Nothing built. Name undecided (see bottom).
+Status: Phase 1 built on mothership 2026-12-26 (APK delivered, not device-tested). Name decided 2026-12-26: **Xipchat**. Electric purple theme. Phase 2 wallet+zaps building 2026-12-26 with no-txid zap design (below).
 
 ## Product in one line
 
@@ -21,7 +21,7 @@ Full SMS/RCS dropped 2026-12-25 (Justin's call: ship SMS invite instead).
 3. **Graceful degradation with stock SimpleX.** New message types use a
    custom namespace in the SimpleX chat protocol (it is explicitly
    extensible; chat types live in `x.*`). A zap to a stock user arrives
-   as a readable text note with amount + txid, not garbage.
+   as a readable text note with amount only — **never a txid** (see Phase 2).
 4. **AGPL-3.0.** Fork stays open source; SimpleX name/branding removed.
 5. **Non-custodial money.** Seed generated and stored on-device only,
    never on mothership, never in chat. Same rule as the gate bots.
@@ -100,17 +100,28 @@ Wallet:
 Zaps (Nostr-style, Monero-settled):
 - Each contact gets a fresh subaddress from your profile account,
   exchanged inside the E2E chat; rotate per contact to avoid linkage.
-- Zap = on-chain XMR payment + an in-chat zap message (custom type,
-  text fallback for stock users) carrying amount, txid, optional note,
-  and the message being zapped.
+- Zap = on-chain XMR payment + an in-chat zap message (custom type
+  `x.zap`, text fallback for stock users) carrying amount and optional
+  note. **No txid, tx key, or payment proof in the card, ever** —
+  amended 2026-12-26 (NKIP-0002 design): a txid in the message ties
+  chat identity to a specific on-chain tx for anyone who sees it.
+- Amount is dusted with 1–999,999 random piconero (≤0.000001 XMR) so
+  the recipient's wallet can match the incoming payment unambiguously.
+  Payment proof, if sent at all, goes only inside the 1:1 E2E message
+  to that contact — never in a group/feed card.
 - Recipient wallet verifies the incoming payment itself; card shows
-  pending at 0-conf, confirmed as it locks (~10 conf / ~20 min to be
-  spendable). No public receipt by default (Monero privacy); optional
-  public proof when zapping in a group/channel.
+  pending until matched, confirmed as it locks (~10 conf / ~20 min to
+  be spendable). Feed/group zaps get a txid-free confirmation.
 - Honest limits vs Lightning zaps: fees and lock time make sub-cent
   zaps pointless; design presets around that (e.g. 0.001 / 0.01 XMR).
 
 iOS wallet is a separate, later decision (Swift app, different bindings).
+
+Directories (Justin's call 2026-12-26):
+- Initial download preloads the **SimpleX directory** so new users can
+  discover groups/contacts immediately.
+- A **Xipchat directory** ships alongside it at launch (own listing,
+  own rules); both listed, user picks.
 
 ## Phase 3 — Mini apps (Telegram-style, SimpleX-native)
 

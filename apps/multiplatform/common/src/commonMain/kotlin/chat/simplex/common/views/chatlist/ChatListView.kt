@@ -50,6 +50,7 @@ import chat.simplex.common.views.badges.*
 import chat.simplex.common.views.newchat.*
 import chat.simplex.common.views.rachet.AnnounceView
 import chat.simplex.common.views.rachet.FeedView
+import chat.simplex.common.views.rachet.WalletView
 import chat.simplex.common.views.onboarding.*
 import chat.simplex.common.views.usersettings.*
 import chat.simplex.res.*
@@ -596,7 +597,7 @@ private fun ChatListToolbar(userPickerState: MutableStateFlow<AnimatedViewState>
       }
     }
 
-    // Rachet: contacts-only feed + per-profile announcements
+    // Xipchat: contacts-only feed, announcements, Monero wallet
     barButtons.add {
       TextButton(onClick = {
         ModalManager.start.showModalCloseable { close -> FeedView(close) }
@@ -606,6 +607,11 @@ private fun ChatListToolbar(userPickerState: MutableStateFlow<AnimatedViewState>
       TextButton(onClick = {
         ModalManager.start.showModalCloseable { close -> AnnounceView(close) }
       }) { Text("Announce") }
+    }
+    barButtons.add {
+      TextButton(onClick = {
+        ModalManager.start.showModalCloseable { close -> WalletView(close) }
+      }) { Text("Wallet") }
     }
 
     if (oneHandUI.value) {

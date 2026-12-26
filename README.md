@@ -78,6 +78,13 @@ through the native wallet confirm sheet; a mini app never sees keys,
 seed, or balance, and there is no platform cut. Stock SimpleX users
 can still use the same bots with text commands.
 
+Tor onion services are a hard requirement: mini apps can be hosted
+as `.onion` services and load natively, routed through the same
+SOCKS proxy (Orbot/Tor) the chat core uses. Onion apps fail closed
+if Tor is unavailable — never a clearnet fallback — and may only
+load subresources from their own onion. Clearnet mini apps warn
+that the operator sees your IP unless Tor routing is on.
+
 ### Bluetooth mesh (planned)
 
 Bitchat-style BLE mesh as an additive transport: controlled flood

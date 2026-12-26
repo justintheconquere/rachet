@@ -134,9 +134,29 @@ How ours differs from Telegram's:
   URL (custom profile preference); discovery via directory listings,
   QR, and contact links. Stock SimpleX users still talk to the bot
   with text commands — the mini app is an enhanced UI, not a gate.
-- **Hosting:** HTTPS or .onion (routed over Tor like other traffic).
-  Clearnet hosting leaks the user's IP to the app operator — warn in
-  the launch sheet, prefer onion.
+- **Tor services are a hard requirement** (Justin, 2026-12-25): mini
+  apps must be hostable as Tor onion services, and the client must
+  load `.onion` mini apps natively. Design:
+  - The WebView routes through the same SOCKS proxy the chat core
+    already uses (appPrefs networkUseSocksProxy, default
+    localhost:9050 — Orbot on Android, Tor daemon on desktop), via
+    AndroidX WebKit ProxyController on Android. One Tor setting
+    governs chat and mini apps; no second proxy config.
+  - `.onion` mini apps fail closed: if no SOCKS proxy/Tor is
+    available, refuse to load with a clear message — never fall back
+    to clearnet DNS, which would leak the lookup and fail anyway.
+  - Clearnet HTTPS mini apps still work, but the launch sheet warns
+    the operator sees the user's IP unless Tor routing is on; a
+    per-app "Tor only" toggle forces onion/proxy routing.
+  - Bot profile declares its mini-app URL, which may be an onion
+    address; directory listings carry onion URLs the same way.
+    Justin's gate bots already run behind onion services, so the
+    storefront dogfood is onion-first.
+  - Subresource discipline: an onion mini app may only load
+    subresources from its own onion (CSP), so a page can't phone
+    home to clearnet trackers and deanonymize the session.
+  - iOS is the constraint: WKWebView proxy support is limited, so
+    onion mini apps may be Android/desktop-first there.
 
 Bridge surface (v1, deliberately small): theme, close, `sendData`
 (back into the bot chat as a message), `requestPayment`, haptics.

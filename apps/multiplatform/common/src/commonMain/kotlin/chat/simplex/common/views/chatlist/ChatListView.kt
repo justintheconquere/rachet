@@ -48,6 +48,8 @@ import chat.simplex.common.views.chat.item.*
 import chat.simplex.common.views.chat.topPaddingToContent
 import chat.simplex.common.views.badges.*
 import chat.simplex.common.views.newchat.*
+import chat.simplex.common.views.rachet.AnnounceView
+import chat.simplex.common.views.rachet.FeedView
 import chat.simplex.common.views.onboarding.*
 import chat.simplex.common.views.usersettings.*
 import chat.simplex.res.*
@@ -592,6 +594,18 @@ private fun ChatListToolbar(userPickerState: MutableStateFlow<AnimatedViewState>
           CIFileViewScope.progressIndicator()
         }
       }
+    }
+
+    // Rachet: contacts-only feed + per-profile announcements
+    barButtons.add {
+      TextButton(onClick = {
+        ModalManager.start.showModalCloseable { close -> FeedView(close) }
+      }) { Text("Feed") }
+    }
+    barButtons.add {
+      TextButton(onClick = {
+        ModalManager.start.showModalCloseable { close -> AnnounceView(close) }
+      }) { Text("Announce") }
     }
 
     if (oneHandUI.value) {

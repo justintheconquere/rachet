@@ -5,7 +5,6 @@ import im.molly.monero.sdk.*
 import im.molly.monero.sdk.loadbalancer.FirstRule
 import im.molly.monero.sdk.mnemonics.MoneroMnemonic
 import im.molly.monero.sdk.service.SandboxedWalletService
-import java.security.SecureRandom
 import java.time.Instant
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
@@ -102,23 +101,29 @@ actual object XipWallet {
   actual suspend fun exists(): Boolean = walletFile().exists()
 
   actual suspend fun create(): String {
-    // Generate entropy on-device so we can show the seed for backup;
-    // SDK 1.0.0 has no spend-key export from an existing wallet.
-    val entropy = ByteArray(32)
-    SecureRandom().nextBytes(entropy)
-    val words = String(MoneroMnemonic.generateMnemonic(entropy).words)
-    val p = ensureProvider()
-    val w = p.restoreWallet(
-      MoneroNetwork.Mainnet,
-      FileWalletDataStore(walletFile()),
-      nodeClient(),
-      SecretKey(entropy),
-      RestorePoint.creationTime(Instant.now())
-    )
-    wallet = w
-    w.save()
-    startSync(w)
-    return words
+    // Generate the spend key on-device so we can show the seed for
+    // backup; SDK 1.0.0 has no spend-key export from an existing
+    // wallet. randomSecretKey() returns a properly reduced scalar —
+    // raw random bytes are not a valid Monero spend key.
+    val key = randomSecretKey()
+    val words = String(MoneroMnemonic.generateMnemonic(key.bytes).words)
+    try {
+      val p = ensureProvider()
+      val w = p.restoreWallet(
+        MoneroNetwork.Mainnet,
+        FileWalletDataStore(walletFile()),
+        nodeClient(),
+        key,
+        RestorePoint.creationTime(Instant.now())
+      )
+      wallet = w
+      w.save()
+      startSync(w)
+      return words
+    } catch (e: Exception) {
+      walletFile().delete()
+      throw e
+    }
   }
 
   actual suspend fun restore(words: String, restoreHeight: Long) {

@@ -1,12 +1,14 @@
-# Rachet
+# Xipchat
 
 A SimpleX-compatible messenger with a Monero wallet, in-chat zaps,
 broadcast announcements with a contacts-only feed, SMS invites,
 Telegram-style mini apps, and an offline Bluetooth mesh transport.
 
-Rachet is a fork of [SimpleX Chat](https://github.com/simplex-chat/simplex-chat)
+Xipchat is a fork of [SimpleX Chat](https://github.com/simplex-chat/simplex-chat)
 (AGPL-3.0). It is not affiliated with or endorsed by SimpleX Chat Ltd.
-The name is a working title and may change before first release.
+Electric purple theme, Tor by default. Licensed under the GNU Affero
+General Public License v3.0 (AGPL-3.0) — same as upstream SimpleX;
+the Monero wallet SDK (Molly) is GPL-3.0.
 
 ## What this fork adds
 
@@ -17,11 +19,14 @@ upstream merges stay cheap. The fork tracks upstream `stable`.
 
 | Feature | Status |
 |---|---|
-| Per-profile broadcast announcements (Announce composer) | In progress |
-| Contacts-only broadcast feed | In progress |
-| SMS invite (one-time contact link via your texting app) | In progress |
-| Monero wallet (on-device, non-custodial) | Planned |
-| Nostr-style zaps, settled in XMR | Planned |
+| Per-profile broadcast announcements (Announce composer) | Built, device test pending |
+| Contacts-only broadcast feed | Built, device test pending |
+| SMS invite (one-time contact link via your texting app) | Built, device test pending |
+| Monero wallet (on-device, non-custodial) | Built, device test pending |
+| Nostr-style zaps, settled in XMR (no txid in messages) | Built, device test pending |
+| Tor by default (chat + wallet node via Orbot SOCKS) | Built |
+| GIF button in attachment picker | Built |
+| SimpleX directory preloaded | Built (Xipchat directory at ship) |
 | Telegram-style mini apps (bot + WebView, paid in XMR) | Planned |
 | Bluetooth mesh transport (Bitchat-style) | Planned |
 | Full SMS/RCS | Dropped — see below |

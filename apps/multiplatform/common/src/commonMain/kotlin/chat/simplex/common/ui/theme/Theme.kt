@@ -682,9 +682,9 @@ val DarkColorPalette = darkColors(
 )
 val DarkColorPaletteApp = AppColors(
   title = SimplexBlue,
-  primaryVariant2 = Color(0xFF18262E),
-  sentMessage = Color(0xFF18262E),
-  sentQuote = Color(0xFF1D3847),
+  primaryVariant2 = Color(0xFF2A1040),
+  sentMessage = Color(0xFF2A1040),
+  sentQuote = Color(0xFF3D1760),
   receivedMessage = Color(0xff262627),
   receivedQuote = Color(0xff373739),
 )
@@ -704,39 +704,39 @@ val LightColorPalette = lightColors(
 )
 val LightColorPaletteApp = AppColors(
   title = SimplexBlue,
-  primaryVariant2 = Color(0xFFE9F7FF),
-  sentMessage = Color(0xFFE9F7FF),
-  sentQuote = Color(0xFFD6F0FF),
+  primaryVariant2 = Color(0xFFF3E5FF),
+  sentMessage = Color(0xFFF3E5FF),
+  sentQuote = Color(0xFFE5CCFF),
   receivedMessage = Color(0xfff5f5f6),
   receivedQuote = Color(0xffececee),
 )
 
 val SimplexColorPalette = darkColors(
-  primary = Color(0xFF70F0F9),  // If this value changes also need to update #0088ff in string resource files
-  primaryVariant = Color(0xFF1298A5),
+  primary = ElectricPurpleBright,
+  primaryVariant = ElectricPurple,
   secondary = HighOrLowlight,
-  secondaryVariant = Color(0xFF2C464D),
-  background = Color(0xFF111528),
+  secondaryVariant = Color(0xFF3A2050),
+  background = Color(0xFF140A24),
   //  surface = Color.Black,
   //  background = Color(0xFF121212),
-  surface = Color(0xFF121C37),
+  surface = Color(0xFF1D1033),
   error = Color.Red,
 //  onBackground = Color(0xFFFFFBFA),
 //  onSurface = Color(0xFFFFFBFA),
   //  onError: Color = Color.Black,
 )
 val SimplexColorPaletteApp = AppColors(
-  title = Color(0xFF267BE5),
-  primaryVariant2 = Color(0xFF172941),
-  sentMessage = Color(0xFF172941),
-  sentQuote = Color(0xFF1C3A57),
-  receivedMessage = Color(0xff25283a),
-  receivedQuote = Color(0xff36394a),
+  title = ElectricPurpleBright,
+  primaryVariant2 = Color(0xFF2A1547),
+  sentMessage = Color(0xFF2A1547),
+  sentQuote = Color(0xFF3D1E66),
+  receivedMessage = Color(0xff241a33),
+  receivedQuote = Color(0xff35264a),
 )
 
 val BlackColorPalette = darkColors(
-  primary = Color(0xff0077e0),  // If this value changes also need to update #0088ff in string resource files
-  primaryVariant = Color(0xff0077e0),
+  primary = ElectricPurple,
+  primaryVariant = ElectricPurple,
   secondary = HighOrLowlight,
   secondaryVariant = DarkGray,
   background = Color(0xff070707),
@@ -749,10 +749,10 @@ val BlackColorPalette = darkColors(
   //  onError: Color = Color.Black,
 )
 val BlackColorPaletteApp = AppColors(
-  title = Color(0xff0077e0),
-  primaryVariant2 = Color(0xff243747),
-  sentMessage = Color(0xFF18262E),
-  sentQuote = Color(0xFF1D3847),
+  title = ElectricPurple,
+  primaryVariant2 = Color(0xff2e1a47),
+  sentMessage = Color(0xFF221038),
+  sentQuote = Color(0xFF33175c),
   receivedMessage = Color(0xff1b1b1b),
   receivedQuote = Color(0xff29292b),
 )

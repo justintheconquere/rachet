@@ -5,6 +5,7 @@ on:
     branches:
       - master
       - stable
+      - rachet
     tags:
       - "v*"
       - "!*-fdroid"

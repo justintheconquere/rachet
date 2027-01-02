@@ -181,3 +181,15 @@ fun saveImage(ciFile: CIFile?) {
     showToast(generalGetString(MR.strings.file_not_found))
   }
 }
+
+actual fun sendSmsInvite(text: String) {
+  val intent = Intent(Intent.ACTION_SENDTO, Uri.parse("sms:")).apply {
+    putExtra("sms_body", text)
+    addFlags(FLAG_ACTIVITY_NEW_TASK)
+  }
+  try {
+    androidAppContext.startActivity(intent)
+  } catch (e: ActivityNotFoundException) {
+    Log.e(TAG, "No SMS app found for invite intent")
+  }
+}

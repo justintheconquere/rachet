@@ -92,3 +92,9 @@ fun filePathForShare(fileSource: CryptoFile): String? {
     filePath
   }
 }
+
+actual fun sendSmsInvite(text: String) {
+  // No SMS composer on desktop: copy the invite so it can be pasted anywhere.
+  Toolkit.getDefaultToolkit().systemClipboard.setContents(StringSelection(text), null)
+  showToast(MR.strings.copied.localized())
+}

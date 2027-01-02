@@ -127,6 +127,10 @@ kotlin {
 
         // Calls lifecycle listener
         implementation("androidx.lifecycle:lifecycle-process:2.8.4")
+
+        // Xipchat Monero wallet (Molly monero-wallet-sdk, GPL-3.0)
+        implementation("im.molly:monero-wallet-sdk:1.0.0")
+        implementation("com.squareup.okhttp3:okhttp:4.12.0")
       }
     }
     val desktopMain by getting {

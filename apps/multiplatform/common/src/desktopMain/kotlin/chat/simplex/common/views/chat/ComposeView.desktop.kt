@@ -33,6 +33,9 @@ actual fun AttachmentSelection(
       AttachmentOption.File -> {
         filesLauncher.launch("*/*")
       }
+      AttachmentOption.Gif -> {
+        imageLauncher.launch("image/gif")
+      }
       else -> {}
     }
     attachmentOption.value = null
